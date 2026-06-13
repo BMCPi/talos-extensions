@@ -1,7 +1,7 @@
 name: ironic-python-agent
 depends:
 - path: /system/run/machined/machine.sock
-- path: /etc/ironic-python-agent.d
+- path: /etc/ironic_python_agent/ironic_python_agent.conf
 container:
   entrypoint: ./ironic-python-agent
   mounts:

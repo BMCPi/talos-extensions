@@ -1,0 +1,53 @@
+name: ironic-python-agent
+depends:
+- path: /system/run/machined/machine.sock
+container:
+  entrypoint: ./ironic-python-agent
+  args:
+  - --config-file=./ironic_python_agent.conf
+  security:
+    writeableRootfs: true
+    writeableSysfs: true
+  mounts:
+  # Shared libraries.
+  - source: /lib
+    destination: /lib
+    type: bind
+    options:
+    - bind
+    - ro
+  - source: /etc
+    destination: /etc
+    type: bind
+    options:
+    - bind
+    - ro
+  - source: /usr/lib
+    destination: /usr/lib
+    type: bind
+    options:
+    - bind
+    - ro
+  # Device files.
+  - source: /dev
+    destination: /dev
+    type: bind
+    options:
+    - rshared
+    - rbind
+    - rw
+  # `/sbin/init` talks to `machined`.
+  - source: /system/run/machined/machine.sock
+    destination: /system/run/machined/machine.sock
+    type: bind
+    options:
+    - rshared
+    - rbind
+    - ro
+  - source: /sbin/init
+    destination: /sbin/shutdown
+    type: bind
+    options:
+    - bind
+    - ro
+restart: always

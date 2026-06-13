@@ -1,6 +1,6 @@
 name: ironic-python-agent
-variant: scratch
-shell: /bin/bash
+variant: alpine
+shell: /bin/sh
 install:
 - chrony
 - device-mapper-multipath
@@ -40,19 +40,14 @@ dependencies:
 - stage: base
 steps:
 - sources:
-  - url: https://tarballs.opendev.org/openstack/ironic-python-agent/ironic-python-agent-{{ .IPA_VERSION }}.tar.gz
+  - url: https://tarballs.opendev.org/openstack/ironic-python-agent/ironic-python-agent-10.0.0.tar.gz
     destination: ipa.tar.gz
-    sha256: {? {.IPA_SHA256}}
-    sha512: {? {.IPA_SHA512}}
+    sha256: 7e84a14ba1f02fff5c8a75ec7d3a868b719a2fea2c35e81bc6fc1cbf823da406
+    sha512: b97f4646ef11bb407c9f94b79ad155bce4c386698a3e9fe7300fddf53da03072bcf96b11b78ad33f469bfb3eb23b8701e372c28850f72722f9225ac0c295c3a8
   prepare:
-  - |
-    sed -i 's#$VERSION#{{ .VERSION }}#' /pkg/manifest.yaml
   - |
     tar -xf ipa.tar.gz --strip-components=1
     rm ipa.tar.gz
-  build:
-  - |
-    pip install --no-cache-dir --prefix=/usr/local --no-warn-script-location .
   install:
   - |
     pip install --break-system-packages --no-cache-dir --prefix=/rootfs/usr/local --no-warn-script-location .

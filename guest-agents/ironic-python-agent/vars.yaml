@@ -1,1 +1,1 @@
-VERSION: "{{ .IPA_VERSION }}"
+VERSION: "10.0.0"
